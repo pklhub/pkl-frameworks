@@ -11,5 +11,5 @@ package {
 }
 
 dependencies {
-  ["k8s-app"] { uri = "package://github.com/pklhub/pkl-k8s-app/releases/download/v0.25.0/pkl-k8s-app@0.25.0" }
+  ["k8s-app"] { uri = "package://github.com/pklhub/pkl-k8s-app/releases/download/v0.26.0/pkl-k8s-app@0.26.0" }
 }
