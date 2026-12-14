@@ -46,7 +46,7 @@ For IntelliJ IDEA and VS Code, open the consumer workspace containing `PklProjec
 
 ## Build and release
 
-The generator resolves the renderer from the [pkl-k8s-app v0.25.0 GitHub release](https://github.com/pklhub/pkl-k8s-app/releases/tag/v0.25.0). That package declares the upstream `pkl-k8s` dependency.
+The generator resolves the renderer from the [pkl-k8s-app v0.26.0 GitHub release](https://github.com/pklhub/pkl-k8s-app/releases/tag/v0.26.0). That package declares the upstream `pkl-k8s` dependency.
 
 Run `./gradlew build generatePkl` with Java 17 to generate packages locally. Push a version tag such as `v0.3.0` to publish the package metadata, ZIP archives, and checksums directly to the matching GitHub release.
 
