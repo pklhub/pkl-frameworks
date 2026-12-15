@@ -92,11 +92,14 @@ class JavaClassLoader(
 
             // Spring also binds nested property objects exposed by getter-only JavaBeans.
             val returnType = method.returnType
-            if (suffix.isEmpty() || ("set$suffix" !in methodNames && returnType.enclosingClass != clazz)) {
-                continue
-            }
-
+            if (suffix.isEmpty()) continue
             val name = suffix.replaceFirstChar { it.lowercaseChar() }
+            if ("set$suffix" !in methodNames && returnType.enclosingClass != clazz) {
+                // OAuth2 client registration and token settings are sibling nested classes.
+                if (returnType.enclosingClass == null || returnType.enclosingClass != clazz.enclosingClass ||
+                    clazz.declaredFields.none { it.name == name && it.type == returnType && !Modifier.isStatic(it.modifiers) }
+                ) continue
+            }
             val typeName = if (returnType.isArray) returnType.canonicalName else returnType.name
             result[name] = MetadataProperty(name, typeName, null, null, "java")
         }
