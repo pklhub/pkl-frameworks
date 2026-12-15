@@ -21,6 +21,7 @@ pklConfigs {
             dependency("org.springframework.boot:spring-boot-jdbc:4.2.0")
             dependency("org.springframework.boot:spring-boot-kafka:4.2.0")
             dependency("org.springframework.boot:spring-boot-r2dbc:4.2.0")
+            dependency("org.springframework.boot:spring-boot-security:4.2.0")
             dependency("org.springframework.boot:spring-boot-session:4.2.0")
             dependency("org.springframework.boot:spring-boot-servlet:4.2.0")
             dependency("org.springframework.boot:spring-boot-tomcat:4.2.0")
